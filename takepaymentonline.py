@@ -2,11 +2,12 @@ import qrcode
 
 #Taking UPI_ID as input from User
 upi_id = input("Enter Your UPI_ID: ")
+name = input("Enter Your Name: ")
 
 #upi://pay?pa=UPI_ID&pn=NAME&am=AMOUNT&cu=CURRENCY&tn=MESSAGE
 
 #Defining URL for Payment App
-payment_url = f'upi://pay?pa={upi_id}&pn=SHUBHAM'
+payment_url = f'upi://pay?pa={upi_id}&pn={name}'
 
 #Generating QR Code for Payment App
 payment_qr = qrcode.make(payment_url)
