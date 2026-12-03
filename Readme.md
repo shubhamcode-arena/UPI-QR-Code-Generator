@@ -1,33 +1,26 @@
-# 💸 UPI Payment QR Code Generator
+# 💸 UPI QR Code Generator
 
-A simple Python script that generates **UPI payment QR codes** for popular payment apps (PhonePe, Paytm and Google Pay) from a single UPI ID. Scan the QR code with any UPI-enabled app to start a payment instantly.
+A simple Python script that generates a **UPI payment QR code** from your UPI ID. Scan it with any UPI-enabled app (PhonePe, Google Pay, Paytm, BHIM, etc.) to start a payment instantly.
 
 ---
 
 ## ✨ Features
 
 - Takes your **UPI ID** as input from the terminal
-- Builds a standard UPI deep link for each payment app
-- Generates a **QR code** for PhonePe, Paytm and Google Pay
-- **Saves** each QR code as a PNG image
-- **Displays** each QR code immediately after generation
+- Builds a standard UPI payment link
+- Generates a **QR code** that works with any UPI app
+- **Saves** the QR code as a PNG image
+- **Displays** the QR code right after generation
 
 ---
 
 ## 📁 Project Structure
 
 ```
-QR Code/
+UPI QR Code Generator/
 ├── takepaymentonline.py   # Main script
+├── payment_qr.png         # Generated QR code (created after running)
 └── readme.md              # Project documentation
-```
-
-After running the script, these files are created:
-
-```
-phonepe_qr.png
-paytm_qr.png
-google_pay_qr.png
 ```
 
 ---
@@ -36,7 +29,7 @@ google_pay_qr.png
 
 - Python 3.8 or higher
 - [`qrcode`](https://pypi.org/project/qrcode/) library
-- [`Pillow`](https://pypi.org/project/pillow/) (needed to save and display images)
+- [`Pillow`](https://pypi.org/project/pillow/) (needed to save and display the image)
 
 ---
 
@@ -46,7 +39,7 @@ google_pay_qr.png
 
    ```bash
    git clone <your-repo-url>
-   cd "QR Code"
+   cd "UPI QR Code Generator"
    ```
 
 2. **Install the dependencies:**
@@ -77,7 +70,7 @@ Enter your UPI ID when prompted:
 Enter Your UPI_ID: yourname@upi
 ```
 
-The script will generate the QR codes, save them in the project folder, and open each image in your default image viewer.
+The QR code is saved as `payment_qr.png` in the project folder and opens automatically in your default image viewer.
 
 ---
 
@@ -89,51 +82,51 @@ The script uses the standard UPI deep link format:
 upi://pay?pa=UPI_ID&pn=NAME&am=AMOUNT&cu=CURRENCY&tn=MESSAGE
 ```
 
-| Parameter | Description                      | Required |
-| --------- | -------------------------------- | -------- |
-| `pa`      | Payee address (your UPI ID)      | ✅ Yes   |
-| `pn`      | Payee name                       | ✅ Yes   |
-| `am`      | Amount                           | ❌ No    |
-| `cu`      | Currency (e.g. `INR`)            | ❌ No    |
-| `tn`      | Transaction note / message       | ❌ No    |
+| Parameter | Description                 | Required |
+| --------- | --------------------------- | -------- |
+| `pa`      | Payee address (your UPI ID) | ✅ Yes   |
+| `pn`      | Payee name                  | ✅ Yes   |
+| `am`      | Amount                      | ❌ No    |
+| `cu`      | Currency (e.g. `INR`)       | ❌ No    |
+| `tn`      | Transaction note / message  | ❌ No    |
 
 **Example link:**
 
 ```
-upi://pay?pa=yourname@upi&pn=RenuDass
+upi://pay?pa=yourname@upi&pn=SHUBHAM
 ```
 
 Steps performed by the script:
 
 1. Read the UPI ID from the user
-2. Build the payment URL for each app
-3. Generate a QR code from each URL using `qrcode.make()`
-4. Save each QR code as a `.png` file
-5. Display each QR code using `.show()`
+2. Build the payment URL
+3. Generate the QR code with `qrcode.make()`
+4. Save it as `payment_qr.png`
+5. Display it using `.show()`
 
 ---
 
 ## ⚙️ Customization
 
-**Change the payee name** — edit the `pn` value in the URLs:
+**Change the payee name** by editing the `pn` value:
 
 ```python
-phonepe_url = f'upi://pay?pa={upi_id}&pn=YourName'
+payment_url = f'upi://pay?pa={upi_id}&pn=YourName'
 ```
 
 **Add a fixed amount, currency and message:**
 
 ```python
-phonepe_url = f'upi://pay?pa={upi_id}&pn=YourName&am=100&cu=INR&tn=Payment'
+payment_url = f'upi://pay?pa={upi_id}&pn=YourName&am=100&cu=INR&tn=Payment'
 ```
 
 ---
 
 ## 📝 Notes
 
-- The `upi://pay` scheme is universal, so a QR code generated for one app can be scanned by any UPI app.
-- On some systems, `.show()` requires an image viewer to be available. If images don't open, check the saved `.png` files directly.
-- Make sure your UPI ID is correct before sharing the QR code with anyone.
+- The `upi://pay` scheme is universal, so the same QR code works in all UPI apps.
+- If `.show()` doesn't open the image, open `payment_qr.png` directly from the project folder.
+- Double-check your UPI ID before sharing the QR code with anyone.
 
 ---
 
@@ -142,7 +135,7 @@ phonepe_url = f'upi://pay?pa={upi_id}&pn=YourName&am=100&cu=INR&tn=Payment'
 - [ ] Ask for the payee name, amount and message as input
 - [ ] Validate the UPI ID format
 - [ ] Add a simple GUI (Tkinter / Streamlit)
-- [ ] Generate a single QR code instead of three duplicates
+- [ ] Add error handling for empty or invalid input
 
 ---
 
@@ -154,4 +147,4 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 👤 Author
 
-**SHUBHAM**
+**Shubham**
