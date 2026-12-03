@@ -16,7 +16,7 @@ phonepe_qr = qrcode.make(phonepe_url)
 paytm_qr = qrcode.make(paytm_url)
 google_pay_qr = qrcode.make(paytm_url)
 
-#Save the QR Code in Image Format
+#Save the QR Code in Image Format(Optional)
 phonepe_qr.save('phonepe_qr.png')
 paytm_qr.save('paytm_qr.png')
 google_pay_qr.save('google_pay_qr.png')
